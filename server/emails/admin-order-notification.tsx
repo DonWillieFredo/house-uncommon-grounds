@@ -66,9 +66,9 @@ export const AdminOrderNotification = ({
       <Body style={main}>
         <Container style={container}>
           {/* Header */}
-          <Section style={header}>
+          <Section style={header as any}>
             <Heading style={h1}>🔔 New Order Received</Heading>
-            <Text style={orderNumber}>{orderNumber}</Text>
+            <Text style={orderNumber as any}>{orderNumber}</Text>
           </Section>
 
           {/* Quick Actions */}
@@ -81,12 +81,12 @@ export const AdminOrderNotification = ({
           <Hr style={divider} />
 
           {/* Customer Info */}
-          <Section style={section}>
+          <Section style={section as any}>
             <Heading style={h2}>Customer Information</Heading>
-            <Text style={text}>
+            <Text style={text as any}>
               <strong>Name:</strong> {customerName}
             </Text>
-            <Text style={text}>
+            <Text style={text as any}>
               <strong>Email:</strong>{' '}
               <Link href={`mailto:${customerEmail}`} style={link}>
                 {customerEmail}

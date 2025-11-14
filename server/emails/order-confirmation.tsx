@@ -66,12 +66,12 @@ export const OrderConfirmationEmail = ({
           </Section>
 
           {/* Order Confirmation Message */}
-          <Section style={messageSection}>
+          <Section style={messageSection as any}>
             <Heading style={h2}>Thank You for Your Order!</Heading>
-            <Text style={text}>
+            <Text style={text as any}>
               Hi {customerName},
             </Text>
-            <Text style={text}>
+            <Text style={text as any}>
               We've received your order and we're getting it ready. You'll receive
               a shipping confirmation email with tracking information once your
               order ships.
@@ -79,9 +79,9 @@ export const OrderConfirmationEmail = ({
           </Section>
 
           {/* Order Number */}
-          <Section style={orderNumberSection}>
-            <Text style={orderNumberLabel}>Order Number</Text>
-            <Text style={orderNumber}>{orderNumber}</Text>
+          <Section style={orderNumberSection as any}>
+            <Text style={orderNumberLabel as any}>Order Number</Text>
+            <Text style={orderNumber as any}>{orderNumber}</Text>
           </Section>
 
           <Hr style={divider} />
