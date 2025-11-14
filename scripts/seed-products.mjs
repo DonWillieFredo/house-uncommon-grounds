@@ -1,8 +1,15 @@
 import { drizzle } from 'drizzle-orm/mysql2';
-import { products } from '../drizzle/schema.js';
+import mysql from 'mysql2/promise';
+import { products } from '../drizzle/schema.ts';
 import 'dotenv/config';
 
-const db = drizzle(process.env.DATABASE_URL);
+if (!process.env.DATABASE_URL) {
+  console.error('❌ DATABASE_URL is not set in environment variables');
+  process.exit(1);
+}
+
+const connection = await mysql.createConnection(process.env.DATABASE_URL);
+const db = drizzle(connection);
 
 const coffeeProducts = [
   {
