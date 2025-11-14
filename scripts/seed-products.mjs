@@ -144,19 +144,119 @@ const coffeeProducts = [
     flavorProfile: JSON.stringify(['balanced', 'smooth', 'decaf']),
     inventory: 80,
     active: 1
+  },
+  {
+    name: 'Panama Geisha',
+    description: 'An exotic and rare coffee with incredibly complex floral and tropical notes.',
+    price: 4500, // $45.00 - Premium pricing for specialty geisha
+    image: '🏆',
+    roastLevel: 'light',
+    origin: 'Panama',
+    process: 'Washed',
+    altitude: '1600-1800m',
+    notes: JSON.stringify(['Jasmine', 'Mango', 'Peach', 'Honeysuckle']),
+    flavorProfile: JSON.stringify(['floral', 'tropical', 'complex']),
+    inventory: 30,
+    active: 1
+  },
+  {
+    name: 'Brazil Yellow Bourbon',
+    description: 'Sweet and creamy with notes of peanut brittle and caramel.',
+    price: 1900,
+    image: '🥜',
+    roastLevel: 'medium',
+    origin: 'Brazil',
+    process: 'Natural',
+    altitude: '1000-1200m',
+    notes: JSON.stringify(['Peanut Brittle', 'Caramel', 'Brown Sugar']),
+    flavorProfile: JSON.stringify(['sweet', 'nutty', 'creamy']),
+    inventory: 100,
+    active: 1
+  },
+  {
+    name: 'Peru Cajamarca',
+    description: 'Smooth and sweet with a clean finish and mild acidity.',
+    price: 2100,
+    image: '⛰️',
+    roastLevel: 'medium',
+    origin: 'Peru',
+    process: 'Washed',
+    altitude: '1300-1800m',
+    notes: JSON.stringify(['Apple', 'Honey', 'Cocoa']),
+    flavorProfile: JSON.stringify(['fruity', 'sweet', 'mild']),
+    inventory: 100,
+    active: 1
+  },
+  {
+    name: 'Cold Brew Blend',
+    description: 'Specially crafted for cold brewing with bold chocolate and caramel notes.',
+    price: 2000,
+    image: '🧊',
+    roastLevel: 'medium-dark',
+    origin: 'Blend',
+    process: 'Various',
+    altitude: 'Various',
+    notes: JSON.stringify(['Dark Chocolate', 'Caramel', 'Vanilla']),
+    flavorProfile: JSON.stringify(['bold', 'sweet', 'cold-brew']),
+    inventory: 120,
+    active: 1
+  },
+  {
+    name: 'Espresso Roast',
+    description: 'Rich and intense with a creamy body, perfect for espresso and milk drinks.',
+    price: 2100,
+    image: '💪',
+    roastLevel: 'dark',
+    origin: 'Blend',
+    process: 'Various',
+    altitude: 'Various',
+    notes: JSON.stringify(['Dark Chocolate', 'Molasses', 'Roasted Nuts']),
+    flavorProfile: JSON.stringify(['bold', 'rich', 'intense']),
+    inventory: 150,
+    active: 1
   }
 ];
 
 async function seed() {
-  console.log('Seeding products...');
-  
-  for (const product of coffeeProducts) {
-    await db.insert(products).values(product);
-    console.log(`✓ Added: ${product.name}`);
+  console.log('🌱 Seeding products...\n');
+
+  try {
+    // Check if products already exist
+    const existingProducts = await db.select().from(products);
+
+    if (existingProducts.length > 0) {
+      console.log(`⚠️  Found ${existingProducts.length} existing products.`);
+      console.log('   To re-seed, first delete existing products or use a fresh database.\n');
+
+      // Show existing products
+      console.log('Existing products:');
+      existingProducts.forEach(p => {
+        console.log(`   - ${p.name} ($${(p.price / 100).toFixed(2)})`);
+      });
+
+      process.exit(0);
+    }
+
+    // Insert products
+    let count = 0;
+    for (const product of coffeeProducts) {
+      await db.insert(products).values(product);
+      count++;
+      console.log(`✓ ${count}/${coffeeProducts.length} Added: ${product.name} ($${(product.price / 100).toFixed(2)})`);
+    }
+
+    console.log(`\n✅ Successfully seeded ${count} products!`);
+    console.log('\nProduct Summary:');
+    console.log(`   Light Roast: ${coffeeProducts.filter(p => p.roastLevel === 'light').length}`);
+    console.log(`   Medium Roast: ${coffeeProducts.filter(p => p.roastLevel === 'medium' || p.roastLevel === 'medium-dark').length}`);
+    console.log(`   Dark Roast: ${coffeeProducts.filter(p => p.roastLevel === 'dark').length}`);
+    console.log(`   Price Range: $${Math.min(...coffeeProducts.map(p => p.price)) / 100} - $${Math.max(...coffeeProducts.map(p => p.price)) / 100}`);
+
+    process.exit(0);
+  } catch (error) {
+    console.error('\n❌ Error seeding products:', error.message);
+    throw error;
   }
-  
-  console.log('✓ Seeding complete!');
-  process.exit(0);
 }
 
 seed().catch((error) => {
